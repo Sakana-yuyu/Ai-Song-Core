@@ -1,0 +1,29 @@
+# RVC inference engine dependencies.
+# These are ADDITIONAL packages needed on top of requirements.txt + MSST.
+# Versions are aligned to coexist with MSST's environment (MSST is the baseline).
+#
+# NOTE: We do NOT install RVC's own fastapi/gradio/uvicorn pins because
+# our project uses MSST's versions and wraps RVC via our own FastAPI router.
+
+# --- Core RVC inference ---
+fairseq>=0.12.2
+faiss-cpu>=1.7.2
+ffmpeg-python>=0.2.0
+av>=10.0.0
+praat-parselmouth>=0.4.2
+pyworld>=0.3.4
+torchcrepe>=0.0.20
+torchfcpe>=0.0.4
+onnxruntime-gpu>=1.16.0
+
+# --- Supporting libs (may already be satisfied by MSST) ---
+librosa>=0.9.1
+numba
+llvmlite
+scipy
+numpy<2
+soundfile>=0.12.1
+resampy>=0.4.2
+tensorboardX
+pydub>=0.25.1
+colorama>=0.4.5

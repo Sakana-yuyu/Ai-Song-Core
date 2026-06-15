@@ -1,0 +1,7 @@
+# Same dependency set as requirements-torch.txt but pulling the CPU-only wheels.
+# Selected when no GPU is detected. torch 2.5.1 matches the cu121 fallback line.
+--index-url https://mirrors.aliyun.com/pytorch-wheels/cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1

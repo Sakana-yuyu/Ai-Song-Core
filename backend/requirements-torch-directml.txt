@@ -1,0 +1,7 @@
+# PyTorch + DirectML backend for AMD/Intel GPUs on Windows.
+# Selected by the bootstrap when an AMD or Intel discrete GPU is detected
+# and no NVIDIA GPU is present.
+torch==2.1.2
+torchaudio==2.1.2
+torchvision==0.16.2
+torch-directml>=0.2.1

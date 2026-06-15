@@ -1,0 +1,95 @@
+{
+  "version": "2.0",
+  "name": "处理分离(人声，伴奏，混响）_1",
+  "nodes": [
+    {
+      "id": "e04a7316-56bb-4822-a516-1adac87b5301",
+      "model_type": "vocal_models",
+      "model_name": "model_bs_roformer_ep_368_sdr_12.9628.ckpt",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "outputs": [
+        {
+          "stem": "vocals",
+          "keep": true,
+          "terminal_label": "main_vocals",
+          "zh_label": "主人声"
+        },
+        {
+          "stem": "instrumental",
+          "keep": true,
+          "terminal_label": "instrumental",
+          "zh_label": "伴奏"
+        }
+      ]
+    },
+    {
+      "id": "357377e8-efbf-44a6-bd52-d46ba741a420",
+      "model_type": "vocal_models",
+      "model_name": "model_mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "outputs": [
+        {
+          "stem": "karaoke",
+          "keep": true,
+          "terminal_label": "background",
+          "zh_label": "背景音"
+        },
+        {
+          "stem": "other",
+          "keep": true,
+          "terminal_label": "other",
+          "zh_label": "其他"
+        }
+      ]
+    },
+    {
+      "id": "f8b71835-38cf-42ed-999e-2ed708de1867",
+      "model_type": "single_stem_models",
+      "model_name": "deverb_bs_roformer_8_256dim_8depth.ckpt",
+      "position": {
+        "x": 740,
+        "y": 100
+      },
+      "outputs": [
+        {
+          "stem": "noreverb",
+          "keep": true,
+          "terminal_label": "main_vocals",
+          "zh_label": "主人声"
+        },
+        {
+          "stem": "reverb",
+          "keep": true,
+          "terminal_label": "background",
+          "zh_label": "背景音"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node_id": "e04a7316-56bb-4822-a516-1adac87b5301",
+        "stem": "vocals"
+      },
+      "to": {
+        "node_id": "357377e8-efbf-44a6-bd52-d46ba741a420"
+      }
+    },
+    {
+      "from": {
+        "node_id": "357377e8-efbf-44a6-bd52-d46ba741a420",
+        "stem": "karaoke"
+      },
+      "to": {
+        "node_id": "f8b71835-38cf-42ed-999e-2ed708de1867"
+      }
+    }
+  ]
+}

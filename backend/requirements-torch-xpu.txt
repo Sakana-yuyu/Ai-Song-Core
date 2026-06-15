@@ -1,0 +1,8 @@
+# PyTorch + Intel XPU (IPEX) backend for Intel Arc GPUs.
+# Selected by the bootstrap when an Intel Arc discrete GPU is detected
+# via xpu-smi and no NVIDIA GPU is present.
+--index-url https://pytorch-extension.intel.com/release-whl/stable/xpu/us/
+torch==2.1.0a0+cxx11.abi
+torchvision==0.16.0a0+cxx11.abi
+torchaudio==2.1.0a0+cxx11.abi
+intel-extension-for-pytorch==2.1.30+xpu

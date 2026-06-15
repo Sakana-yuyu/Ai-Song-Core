@@ -1,0 +1,8 @@
+# PyTorch + audio + vision pinned to the CUDA 12.8 wheels required by RTX 50
+# series (Blackwell, sm_120). Selected automatically by the bootstrap when
+# nvidia-smi reports a 50xx GPU AND driver >= 570.
+--index-url https://mirrors.aliyun.com/pytorch-wheels/cu128
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1
+torchaudio==2.7.1
+torchvision==0.22.0

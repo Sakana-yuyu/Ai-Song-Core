@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Portable Python/Node (downloaded by setup scripts)
+.python/
+.node/
+
+# Model weights (large binaries — download separately)
+RVC/assets/weights/
+RVC/assets/pretrained/
+RVC/assets/pretrained_v2/
+RVC/assets/hubert/
+RVC/assets/rmvpe/
+RVC/assets/uvr5_weights/
+RVC/assets/indices/
+RVC/assets/Synthesizer_inputs.pth
+RVC/runtime/
+RVC/logs/
+RVC/opt/
+RVC/TEMP/
+RVC/ffmpeg.exe
+RVC/ffprobe.exe
+
+MSST/pretrain/**/*.ckpt
+MSST/pretrain/**/*.th
+MSST/pretrain/**/*.pth
+MSST/VR_Models/*.pth
+MSST/data/webui_config.json
+
+# Runtime output
+results/
+backend/results/
+logs/
+*.log
+
+# Secrets
+.env
+.env.local
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.7z
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Misc
+*.tmp
+*.bak
+.cache/

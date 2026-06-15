@@ -1,0 +1,95 @@
+{
+  "version": "2.0",
+  "name": "去伴奏，去混响，去和声",
+  "nodes": [
+    {
+      "id": "eaf5b1f0-b47b-480c-8a9a-78234b5925b2",
+      "model_type": "vocal_models",
+      "model_name": "kimmel_unwa_ft.ckpt",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "outputs": [
+        {
+          "stem": "vocals",
+          "keep": true,
+          "terminal_label": "main_vocals",
+          "zh_label": "主人声"
+        },
+        {
+          "stem": "other",
+          "keep": false,
+          "terminal_label": "other",
+          "zh_label": "其他"
+        }
+      ]
+    },
+    {
+      "id": "01dafacc-a8cc-442e-b7af-61c48ed6f09a",
+      "model_type": "single_stem_models",
+      "model_name": "deverb_bs_roformer_8_256dim_8depth.ckpt",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "outputs": [
+        {
+          "stem": "noreverb",
+          "keep": true,
+          "terminal_label": "main_vocals",
+          "zh_label": "主人声"
+        },
+        {
+          "stem": "reverb",
+          "keep": false,
+          "terminal_label": "background",
+          "zh_label": "背景音"
+        }
+      ]
+    },
+    {
+      "id": "42a6fcd1-00df-4e99-b283-36b66b9795fd",
+      "model_type": "vocal_models",
+      "model_name": "model_mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt",
+      "position": {
+        "x": 740,
+        "y": 100
+      },
+      "outputs": [
+        {
+          "stem": "karaoke",
+          "keep": true,
+          "terminal_label": "background",
+          "zh_label": "背景音"
+        },
+        {
+          "stem": "other",
+          "keep": false,
+          "terminal_label": "other",
+          "zh_label": "其他"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node_id": "eaf5b1f0-b47b-480c-8a9a-78234b5925b2",
+        "stem": "vocals"
+      },
+      "to": {
+        "node_id": "01dafacc-a8cc-442e-b7af-61c48ed6f09a"
+      }
+    },
+    {
+      "from": {
+        "node_id": "01dafacc-a8cc-442e-b7af-61c48ed6f09a",
+        "stem": "noreverb"
+      },
+      "to": {
+        "node_id": "42a6fcd1-00df-4e99-b283-36b66b9795fd"
+      }
+    }
+  ]
+}

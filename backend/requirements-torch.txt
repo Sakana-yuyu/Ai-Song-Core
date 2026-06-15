@@ -1,0 +1,8 @@
+# PyTorch + audio + vision pinned to the CUDA 12.1 wheels.
+# torch 2.5.1 is the latest version that ships cu121 wheels (PyTorch dropped
+# cu121 starting with 2.6+; for newer GPUs use requirements-torch-cu128.txt).
+--index-url https://mirrors.aliyun.com/pytorch-wheels/cu121
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1

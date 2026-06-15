@@ -1,0 +1,17 @@
+# Direct dependencies of the FastAPI backend itself.
+# For a fully reproducible environment install requirements.lock instead;
+# this file just documents what code in backend/ imports directly.
+fastapi>=0.111.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+python-dotenv>=1.0.0
+websockets>=13.0
+pydantic>=2.10.0
+requests>=2.31.0
+soundfile>=0.12.1
+numpy<2
+faiss-cpu
+
+# MSST dependencies: pip install -r ../MSST/requirements.txt
+# RVC  dependencies: pip install -r requirements-rvc.txt
+# PyTorch:           pip install -r requirements-torch.txt (or cu128 variant)
